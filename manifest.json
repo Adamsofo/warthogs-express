@@ -1,0 +1,22 @@
+{
+  "name": "Warthogs Express",
+  "short_name": "Warthogs",
+  "description": "Fast local rides, parcel delivery, pharmacy runs, food vendor pickup, and store errands.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a1a1d",
+  "theme_color": "#c2410c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "warthogs-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "warthogs-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

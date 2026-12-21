@@ -1,0 +1,461 @@
+/* 1. Brand Colors */
+:root {
+  --primary: #1a1a1d;      /* Deep Charcoal */
+  --accent: #c2410c;       /* Burnt Orange */
+  --accent-hover: #9a3412;
+  --gold: #d4af37;         /* Luxury Gold accent */
+  --bg: #f4f4f5;
+  --card-bg: #ffffff;
+  --text: #18181b;
+  --muted: #52525b;
+  --border: #d4d4d8;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+}
+
+/* 2. Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 3. Navbar & Logo */
+.navbar {
+  background-color: var(--primary);
+  color: white;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo {
+  height: 38px;
+  width: auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--gold);
+  margin-left: 4px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* 4. Hero Section */
+.hero {
+  background: linear-gradient(135deg, #1a1a1d 0%, #27272a 100%);
+  border-bottom: 4px solid var(--gold);
+  color: white;
+  padding: 70px 0;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 2.3rem;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto 28px;
+}
+
+/* 5. Buttons */
+.btn-primary {
+  display: inline-block;
+  background-color: var(--accent);
+  color: white;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: #991b1b;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: #fecaca;
+}
+
+.btn-whatsapp {
+  display: inline-block;
+  margin-top: 12px;
+  background-color: #25d366;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1ebe5d;
+}
+
+/* 6. Sections & Cards */
+.section {
+  padding: 45px 0 15px;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+.card {
+  background-color: var(--card-bg);
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  margin-top: 30px;
+}
+
+/* 7. Service & Store Grids */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background-color: var(--card-bg);
+  padding: 22px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.store-card {
+  border-top: 4px solid var(--gold);
+}
+
+.service-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+
+.service-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 10px 0;
+}
+
+.service-meta {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* 8. Calculator & Forms */
+.calc-grid,
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+input,
+select,
+textarea {
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: #fff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+.estimate-box {
+  background-color: #fff7ed;
+  border: 2px solid #fed7aa;
+  border-radius: 10px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.estimate-box p {
+  font-weight: 600;
+  color: #9a3412;
+}
+
+.estimate-box h3 {
+  font-size: 2rem;
+  color: var(--accent-hover);
+  font-weight: 800;
+}
+
+/* 9. Confirmation & Bookings History */
+.confirmation-box {
+  margin-top: 20px;
+  padding: 18px;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border-radius: 8px;
+  border: 1px solid #86efac;
+}
+
+.booking-item {
+  background-color: var(--card-bg);
+  padding: 18px 22px;
+  border-radius: 10px;
+  border-left: 5px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.booking-info p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.booking-info strong {
+  color: var(--primary);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* 10. Footer */
+footer {
+  text-align: center;
+  padding: 28px 20px;
+  margin-top: 50px;
+  background-color: var(--primary);
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+/* 11. Mobile Tweaks */
+@media (max-width: 600px) {
+  .hero h2 {
+    font-size: 1.7rem;
+  }
+  .estimate-box h3 {
+    font-size: 1.6rem;
+  }
+}
+.notice-banner {
+  background-color: #fff7ed;
+  border-left: 4px solid var(--accent);
+  color: #9a3412;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+}
+
+.status-badge {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  margin-left: 6px;
+}
+/* Theme Toggle Button */
+.btn-theme {
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-theme:hover {
+  background: var(--gold);
+  color: var(--primary);
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+  --bg: #121214;
+  --card-bg: #1e1e22;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --border: #3f3f46;
+  --success-bg: #14532d;
+  --success-text: #dcfce7;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #27272a;
+  color: #f4f4f5;
+  border-color: #3f3f46;
+}
+
+body.dark-mode label,
+body.dark-mode .section-title,
+body.dark-mode .service-card h3,
+body.dark-mode .booking-info strong {
+  color: #f4f4f5;
+}
+
+body.dark-mode .btn-outline {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+body.dark-mode .btn-outline:hover {
+  background: var(--gold);
+  color: var(--primary);
+}
+
+body.dark-mode .notice-banner {
+  background-color: #2e1a12;
+  color: #fdba74;
+}

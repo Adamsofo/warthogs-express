@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warthogs Express — Rides, Delivery, Errands & Store Pickup</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c2410c">
+<link rel="apple-touch-icon" href="warthogs-logo.png">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <img src="warthogs-logo.png" alt="Warthogs-logo.png" class="nav-logo" onerror="this.style.display='none'">
+    <div class="container nav-content">
+      <div class="brand">
+        <img src="logo.png" alt="Warthogs Express Logo" class="nav-logo" onerror="this.style.display='none'">
+        <h1 class="logo">WARTHOGS<span>EXPRESS</span></h1>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#stores">Rides & Stores</a>
+        <a href="#booking">Book Now</a>
+        <a href="#history">My Bookings</a>
+      <button id="theme-toggle" class="btn-theme" type="button">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h2>Local Rides, Delivery, Pharmacy Runs & Food Pickup</h2>
+      <p>Book a ride or send our couriers to pharmacies, food vendors, and shops. Submit your request and our admin will confirm distance and pricing with you directly.</p>
+      <a href="#booking" class="btn-primary">Book a Ride or Courier</a>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- 1. Service Listings -->
+    <section id="services" class="section">
+      <h2 class="section-title">Our Services</h2>
+      <div id="service-grid" class="service-grid"></div>
+    </section>
+
+    <!-- 2. Rides, Stores & Errands Categories -->
+    <section id="stores" class="section">
+      <h2 class="section-title">Local Rides, Shops & Errands</h2>
+      <p class="muted" style="margin-bottom: 16px;">Select a ride or store category below to jump straight to the request form.</p>
+      <div id="store-grid" class="service-grid"></div>
+    </section>
+
+    <!-- 3. Booking & Purchase Request Form -->
+    <section id="booking" class="section card">
+      <h2 class="section-title">Request a Ride, Pickup or Store Purchase</h2>
+      <p class="notice-banner">
+        <strong>Note on Pricing:</strong> Distance and final delivery fee/fare will be confirmed by the Warthogs Express admin via WhatsApp or phone call after you submit your request.
+      </p>
+
+      <form id="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cust-name">Full Name</label>
+            <input type="text" id="cust-name" placeholder="e.g. Kwame Mensah" required>
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">Phone Number</label>
+            <input type="tel" id="cust-phone" placeholder="e.g. 054 206 5658" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service-tier">Service Type</label>
+            <select id="service-tier">
+              <option value="Local Ride (Passenger)">Local Ride (Passenger)</option>
+              <option value="Standard Courier">Standard Courier</option>
+              <option value="Express Same-Day">Express Same-Day</option>
+              <option value="Store Run / Errand Pickup">Store Run / Errand Pickup</option>
+              <option value="Heavy Cargo / Van">Heavy Cargo / Van</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="store-category">Request Category</label>
+            <select id="store-category">
+              <option value="Local Ride Request">Local Ride Request (Passenger)</option>
+              <option value="Direct Parcel Delivery">Direct Parcel Delivery</option>
+              <option value="Pharmacy Run">Pharmacy Run (Medicine / Health)</option>
+              <option value="Food Vendor">Food Vendor / Restaurant Pickup</option>
+              <option value="Supermarket / Groceries">Supermarket / Groceries</option>
+              <option value="Custom Errand">Other Store / Custom Errand</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pickup-addr">Pickup Location / Store Name</label>
+            <input type="text" id="pickup-addr" placeholder="e.g. Landmark, Pharmacy, or Food Vendor" required>
+          </div>
+          <div class="form-group">
+            <label for="dropoff-addr">Drop-off / Your Destination</label>
+            <input type="text" id="dropoff-addr" placeholder="Street, area, or landmark" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="item-budget">Estimated Item Budget (GHS, optional — leave blank for rides)</label>
+          <input type="number" id="item-budget" min="0" step="1" placeholder="e.g. 150">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="purchase-desc">Notes / Purchase Description for Driver or Courier</label>
+          <textarea id="purchase-desc" rows="4" placeholder="For rides: Add pickup landmark or passenger count. For store runs: List items, quantities, and receipt instructions."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Request for Admin Quote</button>
+      </form>
+      <div id="booking-confirmation"></div>
+    </section>
+
+    <!-- 4. Saved Bookings History -->
+    <section id="history" class="section">
+      <h2 class="section-title">Recent Bookings</h2>
+      <div id="bookings-list">
+        <p class="muted">No bookings yet. Submit a request above to see it saved here.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Warthogs Express. Fast, Reliable Rides, Delivery & Errands.</p>
+  </footer>
+
+  <script src="script.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
+</body>
+</html>
