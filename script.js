@@ -269,3 +269,40 @@ themeToggle.addEventListener("click", function() {
   themeToggle.textContent = isDark ? "☀️ Light" : "🌙 Dark";
   localStorage.setItem("warthogs_theme", isDark ? "dark" : "light");
 });
+// Bus Ticket Booking (VIP, VVIP, STC) -> WhatsApp
+const ticketForm = document.getElementById("ticket-form");
+
+if (ticketForm) {
+  ticketForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const operator = document.getElementById("ticket-operator").value;
+    const passengers = document.getElementById("ticket-passengers").value;
+    const fullName = document.getElementById("ticket-name").value.trim();
+    const phone = document.getElementById("ticket-phone").value.trim();
+    const from = document.getElementById("ticket-from").value.trim();
+    const to = document.getElementById("ticket-to").value.trim();
+    const date = document.getElementById("ticket-date").value;
+    const time = document.getElementById("ticket-time").value;
+    const notes = document.getElementById("ticket-notes").value.trim() || "None";
+
+    const ticketMessage =
+`Hello Warthogs Express! I would like to book a bus ticket:
+
+*Operator:* ${operator}
+*Passengers:* ${passengers}
+*Name:* ${fullName}
+*Phone:* ${phone}
+*From:* ${from}
+*To:* ${to}
+*Travel Date:* ${date}
+*Preferred Time:* ${time}
+*Notes:* ${notes}`;
+
+    // Uses your existing WHATSAPP_NUMBER if defined in script.js
+    const targetNumber = typeof WHATSAPP_NUMBER !== "undefined" ? WHATSAPP_NUMBER : "233XXXXXXXXX";
+    const waUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(ticketMessage)}`;
+
+    window.open(waUrl, "_blank");
+  });
+}

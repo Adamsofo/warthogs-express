@@ -131,6 +131,73 @@
     </section>
 
   </main>
+<!-- Bus Ticket Booking Section (VIP, VVIP & STC) -->
+<section id="ticket-booking" class="ticket-section">
+  <h2 class="section-title">Bus Ticket Booking</h2>
+  <p class="ticket-subtitle">
+    Need a <strong>VIP</strong>, <strong>VVIP</strong>, or <strong>STC</strong> bus ticket? Fill in your travel details below and we'll secure your seat and send your confirmation on WhatsApp.
+  </p>
+
+  <form id="ticket-form" class="ticket-card">
+    <div class="ticket-grid">
+      <div class="form-group">
+        <label for="ticket-operator">Bus Operator</label>
+        <select id="ticket-operator" required>
+          <option value="VIP">VIP</option>
+          <option value="VVIP">VVIP</option>
+          <option value="STC">STC</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="ticket-passengers">Number of Passengers</label>
+        <input type="number" id="ticket-passengers" min="1" value="1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ticket-name">Full Name (as on ID)</label>
+        <input type="text" id="ticket-name" placeholder="e.g., Kwame Mensah" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ticket-phone">Phone Number</label>
+        <input type="tel" id="ticket-phone" placeholder="e.g., 054 000 0000" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ticket-from">Traveling From</label>
+        <input type="text" id="ticket-from" placeholder="e.g., Accra (Circle / Kaneshie)" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ticket-to">Destination</label>
+        <input type="text" id="ticket-to" placeholder="e.g., Kumasi, Tamale, Takoradi" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ticket-date">Travel Date</label>
+        <input type="date" id="ticket-date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ticket-time">Preferred Time / Session</label>
+        <select id="ticket-time">
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Evening / Night">Evening / Night</option>
+          <option value="Any Available">Any Available</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top: 12px;">
+      <label for="ticket-notes">Seat Preference / Extra Notes (Optional)</label>
+      <textarea id="ticket-notes" rows="2" placeholder="e.g., Window seat, extra luggage, Ghana Card ID ready..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-ticket-submit">Send Ticket Request on WhatsApp</button>
+  </form>
+</section>
 
   <footer>
     <p>&copy; 2026 Warthogs Express. Fast, Reliable Rides, Delivery & Errands.</p>

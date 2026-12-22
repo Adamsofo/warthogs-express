@@ -459,3 +459,52 @@ body.dark-mode .notice-banner {
   background-color: #2e1a12;
   color: #fdba74;
 }
+/* Bus Ticket Booking Section */
+.ticket-section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.ticket-subtitle {
+  text-align: center;
+  color: var(--muted, #52525b);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.ticket-card {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border, #e4e4e7);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.btn-ticket-submit {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px;
+  background-color: var(--accent, #c2410c);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-ticket-submit:hover {
+  opacity: 0.9;
+}
+
+body.dark-mode .ticket-subtitle {
+  color: #a1a1aa;
+}
