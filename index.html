@@ -72,7 +72,7 @@
           </div>
         </div>
 
-        <div class="form-row">
+                <div class="form-row">
           <div class="form-group">
             <label for="service-tier">Service Type</label>
             <select id="service-tier">
@@ -81,6 +81,7 @@
               <option value="Express Same-Day">Express Same-Day</option>
               <option value="Store Run / Errand Pickup">Store Run / Errand Pickup</option>
               <option value="Heavy Cargo / Van">Heavy Cargo / Van</option>
+              <option value="Bus Ticket Booking">Bus Ticket Booking (VIP / VVIP / STC)</option>
             </select>
           </div>
           <div class="form-group">
@@ -91,6 +92,7 @@
               <option value="Pharmacy Run">Pharmacy Run (Medicine / Health)</option>
               <option value="Food Vendor">Food Vendor / Restaurant Pickup</option>
               <option value="Supermarket / Groceries">Supermarket / Groceries</option>
+              <option value="Bus Ticket Booking">Bus Ticket Booking (VIP / VVIP / STC)</option>
               <option value="Custom Errand">Other Store / Custom Errand</option>
             </select>
           </div>
@@ -140,13 +142,9 @@
 
   <form id="ticket-form" class="ticket-card">
     <div class="ticket-grid">
-      <div class="form-group">
-        <label for="ticket-operator">Bus Operator</label>
-        <select id="ticket-operator" required>
-          <option value="VIP">VIP</option>
-          <option value="VVIP">VVIP</option>
-          <option value="STC">STC</option>
-        </select>
+            <div class="form-group">
+        <label for="ticket-operator">Preferred Bus Operator / Station</label>
+        <input type="text" id="ticket-operator" placeholder="e.g., VIP, VVIP, STC (Circle / Kaneshie)" required>
       </div>
 
       <div class="form-group">

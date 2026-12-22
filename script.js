@@ -34,6 +34,13 @@ const services = [
     time: "Scheduled pickup",
     category: "Direct Parcel Delivery",
     description: "Dedicated van transport for bulk orders, appliances, or office moves."
+  },
+  {
+    id: "Bus Ticket Booking",
+    name: "Bus Ticket Booking",
+    time: "Instant confirmation",
+    category: "Bus Ticket Booking",
+    description: "Secure your seat for VIP, VVIP, or STC bus services."
   }
 ];
 
@@ -276,7 +283,7 @@ if (ticketForm) {
   ticketForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const operator = document.getElementById("ticket-operator").value;
+    const operator = document.getElementById("ticket-operator").value.trim();
     const passengers = document.getElementById("ticket-passengers").value;
     const fullName = document.getElementById("ticket-name").value.trim();
     const phone = document.getElementById("ticket-phone").value.trim();
