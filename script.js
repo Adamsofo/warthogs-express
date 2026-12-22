@@ -83,7 +83,9 @@ const stores = [
   }
 ];
 
-const WHATSAPP_LINK = "https://wa.me/message/ET4AI4IDSJX3P1";
+<a class="btn-whatsapp" id="wa-send-btn" href="https://wa.me/${233546266446}?text=${encodeURIComponent(summaryText)}" target="_blank">
+  Send Order on WhatsApp
+</a>
 
 // Grab HTML elements
 const serviceGrid = document.getElementById("service-grid");
