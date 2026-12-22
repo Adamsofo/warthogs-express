@@ -82,10 +82,7 @@ const stores = [
     placeholder: "Describe what the courier should buy or pick up, plus any receipt instructions."
   }
 ];
-
-<a class="btn-whatsapp" id="wa-send-btn" href="https://wa.me/${233546266446}?text=${encodeURIComponent(summaryText)}" target="_blank">
-  Send Order on WhatsApp
-</a>
+const WHATSAPP_NUMBER = "233546266446"; // replace with your actual Warthogs Express WhatsApp number
 
 // Grab HTML elements
 const serviceGrid = document.getElementById("service-grid");
@@ -309,7 +306,7 @@ if (ticketForm) {
 *Notes:* ${notes}`;
 
     // Uses your existing WHATSAPP_NUMBER if defined in script.js
-    const targetNumber = typeof WHATSAPP_NUMBER !== "undefined" ? WHATSAPP_NUMBER : "233XXXXXXXXX";
+    const targetNumber = typeof WHATSAPP_NUMBER !== "undefined" ? WHATSAPP_NUMBER : "233546266446";
     const waUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(ticketMessage)}`;
 
     window.open(waUrl, "_blank");
