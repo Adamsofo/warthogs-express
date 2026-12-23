@@ -152,7 +152,7 @@ function renderStores() {
   });
 }
 
-// 5. Handle Booking Form Submission
+//// 5. Handle Booking Form Submission
 bookingForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
@@ -160,6 +160,12 @@ bookingForm.addEventListener("submit", function(event) {
   const budgetVal = document.getElementById("item-budget").value.trim();
   const description = purchaseDesc.value.trim() || "None provided";
   const isRide = storeCategory.value === "Local Ride Request";
+
+  const paymentMethod = document.getElementById("payment-method").value;
+  const momoNumber = document.getElementById("momo-number").value.trim();
+  const paymentDisplay = paymentMethod === "Cash on Delivery / Pickup"
+    ? paymentMethod
+    : `${paymentMethod}${momoNumber ? ` (${momoNumber})` : ""}`;
 
   const newBooking = {
     id: refId,
@@ -171,6 +177,7 @@ bookingForm.addEventListener("submit", function(event) {
     pickup: document.getElementById("pickup-addr").value.trim(),
     dropoff: document.getElementById("dropoff-addr").value.trim(),
     description: description,
+    payment: paymentDisplay,
     status: "Awaiting Admin Quote",
     date: new Date().toLocaleString()
   };
@@ -191,6 +198,7 @@ bookingForm.addEventListener("submit", function(event) {
     `Pickup: ${newBooking.pickup}\n` +
     `Drop-off: ${newBooking.dropoff}\n` +
     `${detailsLine}\n` +
+    `Payment Method: ${newBooking.payment}\n` +
     `Status: Please confirm distance and price.`;
 
   bookingConfirmation.innerHTML = `

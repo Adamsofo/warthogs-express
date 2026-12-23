@@ -118,6 +118,21 @@
           <label for="purchase-desc">Notes / Purchase Description for Driver or Courier</label>
           <textarea id="purchase-desc" rows="4" placeholder="For rides: Add pickup landmark or passenger count. For store runs: List items, quantities, and receipt instructions."></textarea>
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="payment-method">Payment Method</label>
+            <select id="payment-method" required>
+              <option value="Cash on Delivery / Pickup">Cash on Delivery / Pickup</option>
+              <option value="MTN MoMo">MTN MoMo</option>
+              <option value="Telecel Cash">Telecel Cash</option>
+              <option value="AT Money (AirtelTigo)">AT Money (AirtelTigo)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="momo-number">MoMo Number (if paying via MoMo)</label>
+            <input type="tel" id="momo-number" placeholder="e.g. 054 206 0000">
+          </div>
+        </div>
 
         <button type="submit" class="btn-primary">Submit Request for Admin Quote</button>
       </form>
