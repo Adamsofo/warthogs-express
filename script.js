@@ -211,7 +211,7 @@ bookingForm.addEventListener("submit", function(event) {
       <p><strong>${isRide ? "Driver Notes" : "Courier Instructions"}:</strong> ${newBooking.description}</p>
       ${isRide ? "" : `<p><strong>Item Budget:</strong> ${newBooking.budget}</p>`}
       <p style="margin-top: 8px;"><em>Send this request on WhatsApp so our admin can reply with your exact distance and price:</em></p>
-      <a class="btn-whatsapp" id="wa-send-btn" href="https://wa.me/${233546266446}?text=${encodeURIComponent(summaryText)}" target="_blank">
+      <a class="btn-whatsapp" id="wa-send-btn" href="https://wa.me/${233556142057}?text=${encodeURIComponent(summaryText)}" target="_blank">
   Send Order on WhatsApp
 </a>
       <p id="copy-note" style="font-size: 0.85rem; margin-top: 6px;"></p>
@@ -314,7 +314,7 @@ if (ticketForm) {
 *Notes:* ${notes}`;
 
     // Uses your existing WHATSAPP_NUMBER if defined in script.js
-    const targetNumber = typeof WHATSAPP_NUMBER !== "undefined" ? WHATSAPP_NUMBER : "233546266446";
+    const targetNumber = typeof WHATSAPP_NUMBER !== "undefined" ? WHATSAPP_NUMBER : "233556142057";
     const waUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(ticketMessage)}`;
 
     window.open(waUrl, "_blank");
