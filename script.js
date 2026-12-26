@@ -82,7 +82,7 @@ const stores = [
     placeholder: "Describe what the courier should buy or pick up, plus any receipt instructions."
   }
 ];
-const WHATSAPP_NUMBER = "233546266446"; // replace with your actual Warthogs Express WhatsApp number
+const WHATSAPP_NUMBER = "233556142057"; // replace with your actual Warthogs Express WhatsApp number
 
 // Grab HTML elements
 const serviceGrid = document.getElementById("service-grid");
