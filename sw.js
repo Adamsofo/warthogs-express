@@ -1,4 +1,4 @@
-const CACHE_NAME = "warthogs-express-v10";
+const CACHE_NAME = "warthogs-express-v11";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
